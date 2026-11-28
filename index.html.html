@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Campus Connect – Sunrise Institute of Technology (Demo)</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#f6f7fb;--card:#fff;--tx:#1d2433;--mu:#5d667a;--pr:#5b3fd0;--pr2:#ede9ff;--bd:#e1e4ee;--er:#c0262d;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#12141c;--card:#1b1e29;--tx:#eceef6;--mu:#9aa3b8;--pr:#8f7bff;--pr2:#2a2750;--bd:#2b3040;--er:#ff7b80}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+button,input,select,textarea{font:inherit;color:inherit}
+.hide{display:none!important}
+#login{min-height:100vh;display:grid;place-items:center;padding:16px}
+.box{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:28px;width:100%;max-width:400px}
+.logo{width:48px;height:48px;border-radius:12px;background:var(--pr);color:#fff;display:grid;place-items:center;font-weight:700;font-size:18px}
+h1{font-size:22px;margin:12px 0 4px}.mu{color:var(--mu)}
+.tabs{display:flex;gap:6px;margin:18px 0}.tabs button{flex:1;padding:9px;border:1px solid var(--bd);background:none;border-radius:10px;cursor:pointer}
+.tabs button.on{background:var(--pr);color:#fff;border-color:var(--pr)}
+label{display:block;font-size:13px;margin:10px 0 4px}
+input,select,textarea{width:100%;padding:10px;border:1px solid var(--bd);border-radius:10px;background:var(--bg)}
+.btn{width:100%;margin-top:16px;padding:11px;border:0;border-radius:10px;background:var(--pr);color:#fff;cursor:pointer;font-weight:600}
+.err{color:var(--er);font-size:13px;margin-top:10px;min-height:18px}
+.demo{font-size:12px;color:var(--mu);margin-top:14px;border-top:1px dashed var(--bd);padding-top:10px}
+header{background:var(--card);border-bottom:1px solid var(--bd);display:flex;align-items:center;gap:12px;padding:10px 16px;position:sticky;top:0;z-index:5;flex-wrap:wrap}
+header .logo{width:36px;height:36px;font-size:14px}.sp{flex:1}
+nav{display:flex;gap:4px;overflow-x:auto;padding:8px 16px;background:var(--card);border-bottom:1px solid var(--bd)}
+nav button{white-space:nowrap;border:0;background:none;padding:7px 12px;border-radius:8px;cursor:pointer;color:var(--mu)}
+nav button.on{background:var(--pr2);color:var(--pr);font-weight:600}
+.out{border:1px solid var(--bd);background:none;border-radius:8px;padding:6px 12px;cursor:pointer}
+main{max-width:980px;margin:0 auto;padding:20px 16px 110px}
+h2{margin:0 0 4px;font-size:20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px;margin-top:14px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:16px}
+.card h3{margin:0 0 6px;font-size:16px}.card p{margin:4px 0;color:var(--mu);font-size:14px}
+.pill{display:inline-block;background:var(--pr2);color:var(--pr);border-radius:20px;padding:2px 10px;font-size:12px;margin:2px 4px 2px 0}
+.stat{font-size:26px;font-weight:700;color:var(--pr)}
+.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;background:var(--card);border-radius:12px}td,th{padding:10px;border-bottom:1px solid var(--bd);text-align:left;font-size:14px}
+#fab{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom,0px));width:58px;height:58px;border-radius:50%;border:0;background:var(--pr);color:#fff;font-size:26px;cursor:pointer;box-shadow:0 6px 20px #0004;z-index:20}
+#chat{position:fixed;right:18px;bottom:calc(86px + env(safe-area-inset-bottom,0px));width:380px;max-width:calc(100vw - 24px);height:min(560px,calc(100vh - 130px));background:var(--card);border:1px solid var(--bd);border-radius:16px;display:flex;flex-direction:column;box-shadow:0 10px 40px #0004;z-index:20;overflow:hidden}
+.ch{background:var(--pr);color:#fff;padding:10px 12px;display:flex;align-items:center;gap:8px}.ch b{flex:1}
+.ch select{width:auto;padding:4px;background:#fff2;color:#fff;border-color:#fff5}.ch select option{color:#000}
+.ch button{background:none;border:0;color:#fff;font-size:18px;cursor:pointer}
+#msgs{flex:1;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:10px}
+.m{max-width:88%;padding:9px 12px;border-radius:14px;white-space:pre-wrap;word-wrap:break-word;font-size:14px}
+.m.u{align-self:flex-end;background:var(--pr);color:#fff;border-bottom-right-radius:4px}
+.m.b{align-self:flex-start;background:var(--pr2);border-bottom-left-radius:4px}
+.tr{font-size:11px;color:var(--mu);margin-top:6px}.src{font-size:11px;color:var(--mu);margin-top:4px}
+.qs{display:flex;flex-wrap:wrap;gap:6px;padding:0 12px 6px}.qs button{border:1px solid var(--bd);background:none;border-radius:16px;padding:4px 10px;font-size:12px;cursor:pointer}
+.cf{display:flex;gap:6px;padding:10px;border-top:1px solid var(--bd)}.cf input{flex:1}.cf button{border:0;background:var(--pr);color:#fff;border-radius:10px;padding:0 16px;cursor:pointer}
+textarea{min-height:90px}
+.card a,.mbox a{color:var(--pr);text-decoration:none;font-weight:600}.card a:hover,.mbox a:hover{text-decoration:underline}
+
+:root{--c1:#2e2a8c;--c2:#a8843a;--c3:#0f9d8a;--c4:#e5533d;--c5:#7b3fe4;--c6:#1e88e5}
+body{background:linear-gradient(180deg,#eef0ff 0,var(--bg) 320px) fixed}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) body{background:linear-gradient(180deg,#1c1a3d 0,var(--bg) 320px) fixed}}
+#login{background:linear-gradient(135deg,#2e2a8c,#7b3fe4 55%,#e5533d)}
+.box{box-shadow:0 20px 60px #0005}.brand{text-align:center}.brand .lg{width:120px;height:120px;border-radius:16px;background:#fff;padding:4px;object-fit:contain}
+.brand h1{font-size:20px;color:var(--c1)}@media(prefers-color-scheme:dark){.brand h1{color:var(--tx)}}
+.tag{font-family:Georgia,serif;font-style:italic;color:var(--c2);font-size:17px;margin-bottom:2px}
+.btn{background:linear-gradient(90deg,var(--c1),var(--c5))}
+header{background:linear-gradient(90deg,#2e2a8c,#5b3fd0 60%,#7b3fe4);color:#fff;border:0}header .mu{color:#ddd}
+header .hl{width:44px;height:44px;border-radius:10px;background:#fff;padding:2px;object-fit:contain}
+header .pill{background:#ffffff26;color:#fff}.out{border-color:#fff8;color:#fff}
+nav button.on{background:linear-gradient(90deg,var(--c1),var(--c5));color:#fff}nav button:not(.on):hover{background:var(--pr2)}
+.hero{position:relative;border-radius:18px;overflow:hidden;min-height:220px;box-shadow:0 10px 30px #2e2a8c40}
+.hero img{width:100%;height:280px;object-fit:cover;display:block}
+.hero .ov{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:20px;color:#fff;background:linear-gradient(0deg,#1a1760ee,#1a176055 55%,transparent)}
+.hero h2{font-size:26px;margin:0;color:#fff!important;text-shadow:0 2px 8px #0008}.hero p{margin:2px 0;opacity:.95}
+.card{border-top:4px solid var(--c1);transition:transform .15s}.card:hover{transform:translateY(-3px)}
+.grid>.card:nth-child(6n+2){border-top-color:var(--c2)}.grid>.card:nth-child(6n+3){border-top-color:var(--c3)}.grid>.card:nth-child(6n+4){border-top-color:var(--c4)}.grid>.card:nth-child(6n+5){border-top-color:var(--c5)}.grid>.card:nth-child(6n+6){border-top-color:var(--c6)}
+.grid>.card:nth-child(6n+2) .stat{color:var(--c2)}.grid>.card:nth-child(6n+3) .stat{color:var(--c3)}.grid>.card:nth-child(6n+4) .stat{color:var(--c4)}
+.pill:nth-of-type(3n+2){background:#fdeee9;color:#c2412b}.pill:nth-of-type(3n+3){background:#e0f5f1;color:#0b7a6b}
+th{background:var(--pr2);color:var(--pr)}h2{color:var(--c1)}@media(prefers-color-scheme:dark){h2{color:var(--tx)}.hero h2{color:#fff}}
+#fab{background:linear-gradient(135deg,var(--c4),var(--c5))}.ch{background:linear-gradient(90deg,#2e2a8c,#7b3fe4)}
+.m.u{background:linear-gradient(90deg,var(--c1),var(--c5))}
+
+.tile{cursor:pointer}.more{color:var(--pr);font-size:13px;font-weight:600}
+#modal{position:fixed;inset:0;background:#0007;display:grid;place-items:center;z-index:50;padding:16px}
+.mbox{background:var(--card);border-radius:16px;max-width:540px;width:100%;max-height:85vh;overflow:auto;padding:22px;position:relative;border-top:5px solid var(--c5)}
+.x{position:absolute;right:10px;top:6px;border:0;background:none;font-size:20px;cursor:pointer;color:var(--mu)}
+dl{display:grid;grid-template-columns:120px 1fr;gap:8px 14px;margin:14px 0}dt{font-weight:600;color:var(--pr)}dd{margin:0}.fn{font-size:12px;margin-top:14px}
+.row{display:flex;gap:12px;flex-wrap:wrap;margin:10px 0}.row>*{flex:1;min-width:200px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0}
+.tg{border:1px solid var(--bd);background:none;padding:5px 12px;cursor:pointer}.tg:first-child{border-radius:8px 0 0 8px}.tg:last-child{border-radius:0 8px 8px 0;border-left:0}
+.tg.p{background:#0f9d8a;color:#fff;border-color:#0f9d8a}.tg.a{background:#e5533d;color:#fff;border-color:#e5533d}
+.sv{background:linear-gradient(90deg,var(--c1),var(--c5));color:#fff;border:0;border-radius:8px;padding:7px 14px;cursor:pointer}
+.out2{border:1px solid var(--bd);background:none;border-radius:8px;padding:6px 10px;cursor:pointer}
+.clk{cursor:pointer}.clk:hover{background:var(--pr2)}
+.pill.ok{background:#e0f5f1;color:#0b7a6b}.pill.low{background:#fdeaea;color:#c0262d}
+.it{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-top:8px}
+.tt td,.tt th{text-align:center;vertical-align:middle}.tt .td{background:var(--pr2)}.brk td{background:var(--pr2);text-align:center;font-size:12px;color:var(--mu)}
+.s2{background:#0f9d8a22;border-left:4px solid var(--c3)}.s3{background:#a8843a26;border-left:4px solid var(--c2)}.s4{background:#1e88e522;border-left:4px solid var(--c6)}.slab{background:#7b3fe426;border-left:4px solid var(--c5)}.soth{background:var(--bg);border-left:4px solid var(--bd)}
+.now{border-left:5px solid var(--c3)}.cnt{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:600px){.cnt{grid-template-columns:1fr}}
+.sl{border-radius:8px;padding:6px;font-size:13px}.s0{background:#5b3fd024;border-left:4px solid var(--c1)}.s1{background:#e5533d26;border-left:4px solid var(--c4)}
+</style></head><body>
+
+<section id="login"><div class="box">
+ <div class="brand"><img class="lg" alt="SIT logo"><h1>Sunrise Institute of Technology</h1><div class="tag">Rise · Learn · Lead</div><div class="mu">Campus Connect · College Enquiry Portal</div></div>
+ <div class="tabs"><button id="tS" class="on">Student Login</button><button id="tF">Faculty Login</button></div>
+ <label for="em">College email</label><input id="em" type="email" placeholder="yourname26@sunrise.edu.in" autocomplete="username">
+ <label for="pw">Password</label><input id="pw" type="password" autocomplete="current-password">
+ <div class="err" id="err"></div>
+ <button class="btn" id="go">Log in</button>
+ <div class="demo" style="border:0;margin:0 0 6px;padding:0;color:var(--c4)"><b>Demo prototype</b> · fictional college, sample data only</div><div class="demo"><b>Student:</b> yourname + batch year, e.g. harini26@sunrise.edu.in<br><span style="padding-left:8px">26 = 1st year · 25 = 2nd · 24 = 3rd · 23 = 4th year</span><br><b>Faculty:</b> facultynamefac@sunrise.edu.in<br>Password: any 6-digit number (e.g. 123456).<br>Admin demo (Faculty tab): adminfac@sunrise.edu.in / Admin@123</div>
+</div></section>
+
+<section id="app" class="hide">
+ <header><img class="lg hl" alt="SIT logo"><div><b>Sunrise Institute of Technology</b><div class="mu" style="font-size:12px">Est. 2001 · Tamil Nadu</div></div><div class="sp"></div>
+ <span class="pill" id="who"></span><button class="out" id="lo">Logout</button></header>
+ <nav id="nav"></nav><main id="view"></main>
+ <div id="modal" class="hide"><div class="mbox"><button class="x" aria-label="Close">✕</button><div id="mb"></div></div></div>
+ <button id="fab" aria-label="Open chatbot">💬</button>
+ <div id="chat" class="hide">
+  <div class="ch"><b>🎓 SIT Assistant</b><select id="lang"><option value="English">English</option><option value="Tamil">தமிழ்</option><option value="Hindi">हिन्दी</option></select><button id="min" aria-label="Close">✕</button></div>
+  <div id="msgs"></div><div class="qs" id="qs"></div>
+  <div class="cf"><input id="q" placeholder="Ask about faculty, fees, courses…"><button id="send">Send</button></div>
+ </div>
+</section>
+
+<script>
+const LOGO="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAgMTIwIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwIiB5MT0iMCIgeDI9IjAiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNmZmIzNDciLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNmZjVlM2EiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz4KPHJlY3Qgd2lkdGg9IjEyMCIgaGVpZ2h0PSIxMjAiIHJ4PSIyMiIgZmlsbD0iIzJlMmE4YyIvPjxnIHN0cm9rZT0iI2ZmY2Y3MCIgc3Ryb2tlLXdpZHRoPSI1IiBzdHJva2UtbGluZWNhcD0icm91bmQiPjxsaW5lIHgxPSI2MCIgeTE9IjE4IiB4Mj0iNjAiIHkyPSIzMCIvPjxsaW5lIHgxPSIyOCIgeTE9IjMyIiB4Mj0iMzYiIHkyPSI0MCIvPjxsaW5lIHgxPSI5MiIgeTE9IjMyIiB4Mj0iODQiIHkyPSI0MCIvPjxsaW5lIHgxPSIxNiIgeTE9IjYyIiB4Mj0iMjgiIHkyPSI2MiIvPjxsaW5lIHgxPSIxMDQiIHkxPSI2MiIgeDI9IjkyIiB5Mj0iNjIiLz48L2c+CjxwYXRoIGQ9Ik0zMCA3MGEzMCAzMCAwIDAgMSA2MCAweiIgZmlsbD0idXJsKCNnKSIvPjxyZWN0IHg9IjE2IiB5PSI3MiIgd2lkdGg9Ijg4IiBoZWlnaHQ9IjUiIHJ4PSIyLjUiIGZpbGw9IiNmZmNmNzAiLz4KPHRleHQgeD0iNjAiIHk9IjEwNCIgZm9udC1mYW1pbHk9Ikdlb3JnaWEsc2VyaWYiIGZvbnQtc2l6ZT0iMjIiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiNmZmYiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGxldHRlci1zcGFjaW5nPSIzIj5TSVQ8L3RleHQ+PC9zdmc+",PHOTO="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAwIDQwMCIgcHJlc2VydmVBc3BlY3RSYXRpbz0ieE1pZFlNaWQgc2xpY2UiPjxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0ic2t5IiB4MT0iMCIgeTE9IjAiIHgyPSIwIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjM2IyZjllIi8+PHN0b3Agb2Zmc2V0PSIuNTUiIHN0b3AtY29sb3I9IiNjMDU2OWEiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNmZmIzNWMiLz48L2xpbmVhckdyYWRpZW50PjxyYWRpYWxHcmFkaWVudCBpZD0ic3VuIiBjeD0iLjUiIGN5PSIuNSIgcj0iLjUiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI2ZmZjNjNCIvPjxzdG9wIG9mZnNldD0iLjYiIHN0b3AtY29sb3I9IiNmZmMxNWUiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNmZmMxNWUiIHN0b3Atb3BhY2l0eT0iMCIvPjwvcmFkaWFsR3JhZGllbnQ+PC9kZWZzPgo8cmVjdCB3aWR0aD0iMTIwMCIgaGVpZ2h0PSI0MDAiIGZpbGw9InVybCgjc2t5KSIvPjxjaXJjbGUgY3g9IjgyMCIgY3k9IjI5MCIgcj0iMTUwIiBmaWxsPSJ1cmwoI3N1bikiLz48Y2lyY2xlIGN4PSI4MjAiIGN5PSIyOTAiIHI9IjcwIiBmaWxsPSIjZmZlMDhhIi8+CjxnIGZpbGw9IiNmZmZmZmYiIG9wYWNpdHk9Ii4xOCI+PGVsbGlwc2UgY3g9IjIwMCIgY3k9IjkwIiByeD0iOTAiIHJ5PSIxNCIvPjxlbGxpcHNlIGN4PSI1NjAiIGN5PSI2MCIgcng9IjEyMCIgcnk9IjEyIi8+PGVsbGlwc2UgY3g9IjEwNDAiIGN5PSIxMTAiIHJ4PSIxMDAiIHJ5PSIxMyIvPjwvZz4KPGcgZmlsbD0iIzFkMWE1NSI+PHJlY3QgeD0iMCIgeT0iMzAwIiB3aWR0aD0iMTIwMCIgaGVpZ2h0PSIxMDAiLz48cmVjdCB4PSIxMjAiIHk9IjIxMCIgd2lkdGg9IjE3MCIgaGVpZ2h0PSIxMDAiLz48cmVjdCB4PSIzMDAiIHk9IjE3MCIgd2lkdGg9IjEyMCIgaGVpZ2h0PSIxNDAiLz48cmVjdCB4PSI0MzAiIHk9IjE0MCIgd2lkdGg9IjI2MCIgaGVpZ2h0PSIxNzAiLz48cG9seWdvbiBwb2ludHM9IjQzMCwxNDAgNTYwLDk1IDY5MCwxNDAiLz48cmVjdCB4PSI1NDUiIHk9IjYwIiB3aWR0aD0iMzAiIGhlaWdodD0iNDUiLz48cmVjdCB4PSI3MDAiIHk9IjIwMCIgd2lkdGg9IjE0MCIgaGVpZ2h0PSIxMTAiLz48cmVjdCB4PSI4NjAiIHk9IjE4NSIgd2lkdGg9IjE5MCIgaGVpZ2h0PSIxMjUiLz48cmVjdCB4PSIxMDYwIiB5PSIyMjUiIHdpZHRoPSIxNDAiIGhlaWdodD0iODUiLz48L2c+CjxnIGZpbGw9IiNmZmQyN2EiIG9wYWNpdHk9Ii44NSI+PHJlY3QgeD0iNDUwIiB5PSIxNjUiIHdpZHRoPSIxNCIgaGVpZ2h0PSIxOCIgcng9IjIiLz48cmVjdCB4PSI0NTAiIHk9IjIwNSIgd2lkdGg9IjE0IiBoZWlnaHQ9IjE4IiByeD0iMiIvPjxyZWN0IHg9IjQ1MCIgeT0iMjQ1IiB3aWR0aD0iMTQiIGhlaWdodD0iMTgiIHJ4PSIyIi8+PHJlY3QgeD0iNDg0IiB5PSIxNjUiIHdpZHRoPSIxNCIgaGVpZ2h0PSIxOCIgcng9IjIiLz48cmVjdCB4PSI0ODQiIHk9IjIwNSIgd2lkdGg9IjE0IiBoZWlnaHQ9IjE4IiByeD0iMiIvPjxyZWN0IHg9IjQ4NCIgeT0iMjQ1IiB3aWR0aD0iMTQiIGhlaWdodD0iMTgiIHJ4PSIyIi8+PHJlY3QgeD0iNTE4IiB5PSIxNjUiIHdpZHRoPSIxNCIgaGVpZ2h0PSIxOCIgcng9IjIiLz48cmVjdCB4PSI1MTgiIHk9IjIwNSIgd2lkdGg9IjE0IiBoZWlnaHQ9IjE4IiByeD0iMiIvPjxyZWN0IHg9IjUxOCIgeT0iMjQ1IiB3aWR0aD0iMTQiIGhlaWdodD0iMTgiIHJ4PSIyIi8+PHJlY3QgeD0iNTUyIiB5PSIxNjUiIHdpZHRoPSIxNCIgaGVpZ2h0PSIxOCIgcng9IjIiLz48cmVjdCB4PSI1NTIiIHk9IjIwNSIgd2lkdGg9IjE0IiBoZWlnaHQ9IjE4IiByeD0iMiIvPjxyZWN0IHg9IjU1MiIgeT0iMjQ1IiB3aWR0aD0iMTQiIGhlaWdodD0iMTgiIHJ4PSIyIi8+PHJlY3QgeD0iNTg2IiB5PSIxNjUiIHdpZHRoPSIxNCIgaGVpZ2h0PSIxOCIgcng9IjIiLz48cmVjdCB4PSI1ODYiIHk9IjIwNSIgd2lkdGg9IjE0IiBoZWlnaHQ9IjE4IiByeD0iMiIvPjxyZWN0IHg9IjU4NiIgeT0iMjQ1IiB3aWR0aD0iMTQiIGhlaWdodD0iMTgiIHJ4PSIyIi8+PHJlY3QgeD0iNjIwIiB5PSIxNjUiIHdpZHRoPSIxNCIgaGVpZ2h0PSIxOCIgcng9IjIiLz48cmVjdCB4PSI2MjAiIHk9IjIwNSIgd2lkdGg9IjE0IiBoZWlnaHQ9IjE4IiByeD0iMiIvPjxyZWN0IHg9IjYyMCIgeT0iMjQ1IiB3aWR0aD0iMTQiIGhlaWdodD0iMTgiIHJ4PSIyIi8+PHJlY3QgeD0iNjU0IiB5PSIxNjUiIHdpZHRoPSIxNCIgaGVpZ2h0PSIxOCIgcng9IjIiLz48cmVjdCB4PSI2NTQiIHk9IjIwNSIgd2lkdGg9IjE0IiBoZWlnaHQ9IjE4IiByeD0iMiIvPjxyZWN0IHg9IjY1NCIgeT0iMjQ1IiB3aWR0aD0iMTQiIGhlaWdodD0iMTgiIHJ4PSIyIi8+PHJlY3QgeD0iODgwIiB5PSIyMTAiIHdpZHRoPSIxMiIgaGVpZ2h0PSIxNiIgcng9IjIiLz48cmVjdCB4PSI4ODAiIHk9IjI1MCIgd2lkdGg9IjEyIiBoZWlnaHQ9IjE2IiByeD0iMiIvPjxyZWN0IHg9IjkxMCIgeT0iMjEwIiB3aWR0aD0iMTIiIGhlaWdodD0iMTYiIHJ4PSIyIi8+PHJlY3QgeD0iOTEwIiB5PSIyNTAiIHdpZHRoPSIxMiIgaGVpZ2h0PSIxNiIgcng9IjIiLz48cmVjdCB4PSI5NDAiIHk9IjIxMCIgd2lkdGg9IjEyIiBoZWlnaHQ9IjE2IiByeD0iMiIvPjxyZWN0IHg9Ijk0MCIgeT0iMjUwIiB3aWR0aD0iMTIiIGhlaWdodD0iMTYiIHJ4PSIyIi8+PHJlY3QgeD0iOTcwIiB5PSIyMTAiIHdpZHRoPSIxMiIgaGVpZ2h0PSIxNiIgcng9IjIiLz48cmVjdCB4PSI5NzAiIHk9IjI1MCIgd2lkdGg9IjEyIiBoZWlnaHQ9IjE2IiByeD0iMiIvPjxyZWN0IHg9IjEwMDAiIHk9IjIxMCIgd2lkdGg9IjEyIiBoZWlnaHQ9IjE2IiByeD0iMiIvPjxyZWN0IHg9IjEwMDAiIHk9IjI1MCIgd2lkdGg9IjEyIiBoZWlnaHQ9IjE2IiByeD0iMiIvPjxyZWN0IHg9IjEwMzAiIHk9IjIxMCIgd2lkdGg9IjEyIiBoZWlnaHQ9IjE2IiByeD0iMiIvPjxyZWN0IHg9IjEwMzAiIHk9IjI1MCIgd2lkdGg9IjEyIiBoZWlnaHQ9IjE2IiByeD0iMiIvPjxyZWN0IHg9IjE0MCIgeT0iMjMwIiB3aWR0aD0iMTIiIGhlaWdodD0iMTYiIHJ4PSIyIi8+PHJlY3QgeD0iMTQwIiB5PSIyNjUiIHdpZHRoPSIxMiIgaGVpZ2h0PSIxNiIgcng9IjIiLz48cmVjdCB4PSIxNzAiIHk9IjIzMCIgd2lkdGg9IjEyIiBoZWlnaHQ9IjE2IiByeD0iMiIvPjxyZWN0IHg9IjE3MCIgeT0iMjY1IiB3aWR0aD0iMTIiIGhlaWdodD0iMTYiIHJ4PSIyIi8+PHJlY3QgeD0iMjAwIiB5PSIyMzAiIHdpZHRoPSIxMiIgaGVpZ2h0PSIxNiIgcng9IjIiLz48cmVjdCB4PSIyMDAiIHk9IjI2NSIgd2lkdGg9IjEyIiBoZWlnaHQ9IjE2IiByeD0iMiIvPjxyZWN0IHg9IjIzMCIgeT0iMjMwIiB3aWR0aD0iMTIiIGhlaWdodD0iMTYiIHJ4PSIyIi8+PHJlY3QgeD0iMjMwIiB5PSIyNjUiIHdpZHRoPSIxMiIgaGVpZ2h0PSIxNiIgcng9IjIiLz48cmVjdCB4PSIyNjAiIHk9IjIzMCIgd2lkdGg9IjEyIiBoZWlnaHQ9IjE2IiByeD0iMiIvPjxyZWN0IHg9IjI2MCIgeT0iMjY1IiB3aWR0aD0iMTIiIGhlaWdodD0iMTYiIHJ4PSIyIi8+PC9nPgo8ZyBmaWxsPSIjMmE4YTViIj48Y2lyY2xlIGN4PSI2MCIgY3k9IjMwMCIgcj0iMzQiLz48Y2lyY2xlIGN4PSIzODAiIGN5PSIzMDUiIHI9IjI2Ii8+PGNpcmNsZSBjeD0iMTEzMCIgY3k9IjMwMCIgcj0iMzAiLz48L2c+PC9zdmc+";document.querySelectorAll('.lg').forEach(i=>i.src=LOGO);
+// ---------- Demo user store (passwords stored only as SHA-256 hashes of email:password) ----------
+const ADMIN={email:"adminfac@sunrise.edu.in",h:"d61a7c107a1922402f7f14ef1495b38b1fd9f9ab03e3e41cb6400dc0380d6651"};
+const sha=async s=>[...new Uint8Array(await crypto.subtle.digest("SHA-256",new TextEncoder().encode(s)))].map(b=>b.toString(16).padStart(2,"0")).join("");
+
+// ---------- College knowledge base (stand-in for official PDFs; sample data) ----------
+const KB=[
+{cat:"course",src:"Academic Handbook 2026, p.4",text:"SIT offers B.E./B.Tech programmes in Computer Science & Engineering (CSE), Artificial Intelligence & Data Science (AI&DS), Information Technology (IT), Electronics & Communication (ECE), Electrical & Electronics (EEE), Mechanical (MECH) and Civil Engineering. Each is a 4-year programme."},
+{cat:"course",src:"Academic Handbook 2026, p.9",text:"Postgraduate courses: M.E. in Computer Science, M.E. in VLSI Design, and MBA (2 years). Ph.D. research is available in CSE, ECE and Management."},
+{cat:"course",src:"Academic Handbook 2026, p.12",text:"The Department of CSE has 28 faculty members, labs for AI, Cyber Security and Cloud Computing, and core subjects like Data Structures, Operating Systems, DBMS, Machine Learning and Computer Networks."},
+{cat:"admission",src:"Admission Brochure 2026, p.2",text:"Eligibility for B.E./B.Tech: pass 12th with Physics, Mathematics and Chemistry/Computer Science with minimum 60% aggregate. Admission is through TNEA counselling (government quota) or direct management quota."},
+{cat:"admission",src:"Admission Brochure 2026, p.3",text:"Application procedure: register online on the admission portal, upload 10th and 12th mark sheets, community certificate and transfer certificate, pay the application fee of Rs. 500, then attend counselling or verification. Applications open in May and close on 30 June."},
+{cat:"admission",src:"Admission Brochure 2026, p.5",text:"Documents required at admission: 10th & 12th mark sheets, transfer certificate, community certificate, passport size photographs, Aadhaar copy and allotment order (for TNEA candidates)."},
+{cat:"fee",src:"Fee Structure 2026-27, p.1",text:"Annual tuition fee: Rs. 85,000 for TNEA government quota and Rs. 1,60,000 for management quota in B.E./B.Tech. MBA tuition is Rs. 70,000 per year. Fees can be paid in two instalments, online or by DD."},
+{cat:"fee",src:"Fee Structure 2026-27, p.2",text:"Additional charges: Hostel Rs. 60,000 per year including mess, Transport Rs. 25,000 per year, Exam fee Rs. 3,000 per semester, Caution deposit Rs. 5,000 (refundable)."},
+{cat:"fee",src:"Scholarship Policy 2026, p.1",text:"Scholarships: Merit scholarship — 50% tuition waiver for students with 95%+ in 12th. First Graduate scholarship — Rs. 25,000 per year. Government BC/MBC/SC/ST post-matric scholarships apply. Sports quota — up to 25% waiver for state/national level players."},
+{cat:"fee",src:"Scholarship Policy 2026, p.2",text:"Scholarship eligibility: family annual income below Rs. 2.5 lakh for government scholarships; renewal needs minimum 75% attendance and no arrear in the previous year. Apply through the scholarship cell within 30 days of joining."},
+{cat:"campus",src:"Placement Report 2025, p.1",text:"Placement statistics 2025: 92% of eligible students placed. Highest package Rs. 24 LPA, average package Rs. 5.8 LPA. 140+ companies visited the campus."},
+{cat:"campus",src:"Placement Report 2025, p.2",text:"Top recruiters: TCS, Infosys, Zoho, Cognizant, Wipro, Amazon, Accenture, L&T and Bosch. Training: aptitude, coding bootcamps and mock interviews from 3rd semester, run by the Training & Placement cell."},
+{cat:"campus",src:"Campus Guide 2026, p.3",text:"Facilities: Central library with 60,000 books and digital journals open 8 AM–8 PM; 40 laboratories; separate boys' and girls' hostels with Wi-Fi and mess; college buses covering 35 routes covering the city and nearby towns; sports ground, indoor stadium, gym and cafeteria."}];
+
+const AGENTS={faculty:"Faculty Agent",admission:"Admission Agent",course:"Course Agent",fee:"Fee Agent",campus:"Campus Agent"};
+const KW={admission:"admission admissions apply application eligibility eligible procedure deadline documents counselling tnea join cutoff",
+course:"course courses branch branches department departments subject subjects syllabus curriculum cse ece eee mech civil information technology mba degree programme program",
+fee:"fee fees tuition payment pay scholarship scholarships waiver cost charges money merit installment hostel-fee income",
+campus:"placement placements package recruiters company companies salary lpa library lab labs hostel transport bus sports facility facilities campus canteen mess gym wifi"};
+
+// ---------- Agentic RAG pipeline ----------
+const tok=s=>s.toLowerCase().replace(/[^a-z0-9\u0b80-\u0bff\u0900-\u097f ]/g," ").split(/\s+/).filter(w=>w.length>1);
+const STOP=new Set("the is are of to in for and a an what how can i me my do does tell about on at with".split(" "));
+function coordinator(q){ // classify enquiry category
+ const t=tok(q);let best=null,bs=0;
+ for(const c in KW){const k=KW[c].split(" ");const s=t.filter(w=>k.includes(w)).length;if(s>bs){bs=s;best=c}}
+ return best;}
+function agentRetrieve(cat,q){ // specialised agent: vector-style (TF-IDF cosine-lite) search in its slice of the KB
+ const qt=tok(q).filter(w=>!STOP.has(w));const pool=KB.filter(d=>!cat||d.cat===cat);
+ const df={};KB.forEach(d=>new Set(tok(d.text)).forEach(w=>df[w]=(df[w]||0)+1));
+ return pool.map(d=>{const dt=tok(d.text);let s=0;qt.forEach(w=>{const tf=dt.filter(x=>x===w||x.startsWith(w)&&w.length>3).length;if(tf)s+=(1+Math.log(tf))*Math.log(1+KB.length/(df[w]||1))});return{d,s}})
+ .filter(x=>x.s>0).sort((a,b)=>b.s-a.s).slice(0,3);}
+
+let chatHist=[];
+// ---------- Faculty Agent: structured lookup in the faculty directory ----------
+const DAL={CSE:["cse","computer science","cs"],AIDS:["aids","ai&ds","ai & ds","ai ds","aiml","artificial intelligence","data science","ai and ds"],IT:["it","information technology"],ECE:["ece","electronics and communication","electronics & communication","electronics"],EEE:["eee","electrical"],MECH:["mech","mechanical"],CIVIL:["civil"],MBA:["mba","management"]};
+const ABBR={dbms:"DBMS",os:"Operating Systems",cn:"Computer Networks",ml:"Machine Learning",dl:"Deep Learning",vlsi:"VLSI Design",ds:"Data Structures",se:"Software Engineering",oops:"",devops:"DevOps",bda:"Big Data Analytics"};
+const FKW="faculty faculties professor professors prof sir madam mam maam hod hods head heads teacher teachers staff staffs lecturer lecturers teaches teach teaching handles handling incharge cabin".split(" "),CKW="phone mobile email mail contact number cabin available".split(" ");
+let lastFac=[];
+function facultyAgent(q){const ql=" "+q.toLowerCase().replace(/[?.,!]/g," ")+" ",t=tok(q);
+ const has=w=>t.includes(w);const any=a=>a.some(has);
+ let depts=Object.keys(DAL).filter(d=>DAL[d].some(a=>a.includes(" ")?ql.includes(" "+a+" ")||ql.includes(a):has(a)));
+ if(has("it")&&!/\bit\b\s*(department|dept|branch|faculty|staff|hod)|information technology|\b(of|in|for)\s+it\b/.test(ql))depts=depts.filter(d=>d!=="IT");
+ let named=FDIR.filter(f=>has(f.first.toLowerCase()));
+ const subjAll=[...new Set(Object.values(SC).flatMap(x=>x.subs))];
+ let subjs=subjAll.filter(x=>ql.includes(x.toLowerCase()));for(const a in ABBR)if(ABBR[a]&&has(a)&&!subjs.includes(ABBR[a]))subjs.push(ABBR[a]);
+ const pron0=any(["her","his","him","she","he","their","them"])&&lastFac.length;
+ const isF=any(FKW)||named.length>0||(any(CKW)&&(depts.length&&subjs.length||pron0));if(!isF)return null;
+ const want={mob:any(["phone","mobile","number","numbers","call","contact","whatsapp"]),mail:any(["email","mail","emails","mailid","id"]),cab:any(["cabin","room","where","meet","located","location","find"]),hrs:any(["available","availability","hours","free","timing","timings","when"]),sub:any(["subject","subjects","teaches","teach","handles","handle","takes"])&&!subjs.length};
+ if(want.mob||want.mail)want.any=true;
+ const pron=pron0;
+ if(!named.length&&!subjs.length&&!depts.length&&!any(["hod","head"])&&pron&&lastFac.length)named=lastFac;
+ const line=f=>{const p=[];const all=!(want.mob||want.mail||want.cab||want.hrs||want.sub);
+  if(all||want.sub)p.push("📘 Subjects: "+f.subs.join(", "));if(all||want.mob)p.push("📞 "+f.mob+" ("+f.ext+")");if(all||want.mail)p.push("✉ "+f.email);
+  if(all||want.cab)p.push("📍 "+f.cabin);if(all||want.hrs)p.push("🕒 Available: "+f.hrs);
+  return`• ${f.disp} — ${f.desg}, ${f.d}\n   `+p.join("\n   ")};
+ const brief=f=>`• ${f.disp} — ${f.desg}\n   📞 ${f.mob} · ✉ ${f.email}`;
+ let out="",found=[];
+ const mine=(typeof myC!=="undefined"&&myC&&SC[myC.c])?myC:null;
+ if(named.length){if(depts.length){const nn=named.filter(f=>depts.includes(f.d));if(nn.length)named=nn}found=named;out=named.map(line).join("\n\n")}
+ else if(subjs.length){const parts=[];subjs.forEach(sb=>{let L=FDIR.filter(f=>f.subs.includes(sb)&&(!depts.length||depts.includes(f.d)));if(!L.length)return;found.push(...L);
+   if(mine&&any(["my","our"])&&SC[mine.c].subs.includes(sb)&&!depts.length){const m=facFor(mine.c,sb,mine.s);if(m){found=[m];parts.push(`${sb} for your class ${mine.c}-${mine.s} is taught by:\n`+line(m));return}}
+   let h=`${sb} is handled by:\n`+L.map(f=>want.any||want.cab||want.hrs?line(f):brief(f)).join("\n");
+   if(mine&&SC[mine.c].subs.includes(sb)){const m=facFor(mine.c,sb,mine.s);if(m)h+=`\n\n👉 For your class ${mine.c}-${mine.s}: ${m.disp} (${m.mob})`;}
+   parts.push(h)});out=parts.join("\n\n")}
+ else if(any(["hod","head","heads","hods"])){const D=depts.length?depts:(mine&&!any(["all","hods","heads","every"])?[mine.c]:Object.keys(SC));const L=FDIR.filter(f=>f.hod&&D.includes(f.d));found=L;
+   out=(D.length>1?"Heads of Departments:\n":`HOD of ${SC[D[0]].n}:\n`)+L.map(f=>D.length>1?`• ${f.d}: ${f.disp}\n   📞 ${f.mob} · ✉ ${f.email}`:line(f)).join("\n")}
+ else if(depts.length){depts.forEach(d=>{const L=FDIR.filter(f=>f.d===d);found.push(...L);out+=(out?"\n\n":"")+`${SC[d].n} faculty (${L.length}):\n`+L.map(f=>want.cab||want.hrs?line(f):brief(f)).join("\n")})}
+ else if(mine&&any(["my","our","class"])){const T=classTT(mine.c,mine.s);found=T.info.map(i=>i.fobj).filter(Boolean);
+   out=`Faculty for your class ${mine.c}-${mine.s}:\n`+T.info.map(i=>`• ${i.sub}: ${i.fac}`+(i.fobj?`\n   📞 ${i.fobj.mob} · ✉ ${i.fobj.email}`:"")).join("\n")}
+ else if(any(["sir","mam","madam","maam","prof","professor"])&&t.filter(w=>!STOP.has(w)&&!FKW.includes(w)&&!["who","is","number","phone","email","mail","contact","details","where","cabin","when","available"].includes(w)).length){out=""}
+ else{out="I can help with faculty details! Ask me things like:\n• Who is the HOD of CSE?\n• Phone number of Ramya mam\n• Who teaches VLSI Design?\n• List ECE faculty\n• Who is my faculty for 2nd hour?\n• Who are my class teachers? (set your course in My Timetable)\n\nYou can also browse the Faculty Directory tab."}
+ if(!out)out="Sorry, I couldn't find that faculty member in the directory. Please check the name or department, or open the Faculty Directory tab.";
+ if(found.length)lastFac=[...new Set(found)].slice(0,3);
+ return{text:out,agent:"Faculty Agent",srcs:found.length?["Faculty Directory 2026"]:[]}}
+
+// ---------- Timetable Agent: "who is my faculty for 2nd hour?" ----------
+const ORD={first:1,second:2,third:3,fourth:4,fifth:5,sixth:6,seventh:7,eighth:8,one:1,two:2,three:3,four:4,five:5,six:6,seven:7,eight:8,last:6};
+const DNM=["sunday","monday","tuesday","wednesday","thursday","friday","saturday"],DSH=["sun","mon","tue","wed","thu","fri","sat"];
+let lastPD=null;
+function periodAgent(q){const ql=q.toLowerCase().replace(/[?.,!]/g," "),t=tok(q),has=w=>t.includes(w);
+ const PW="(?:hour|hours|hr|hrs|period|periods|class|session)",OW=Object.keys(ORD).join("|");let ps=[];
+ for(const m of ql.matchAll(new RegExp("\\b(\\d+)\\s*(?:st|nd|rd|th)?\\s*"+PW+"\\b","g")))ps.push(+m[1]);
+ for(const m of ql.matchAll(new RegExp("\\b(?:hour|hr|period|p)\\s*-?\\s*(\\d+)\\b","g")))ps.push(+m[1]);
+ for(const m of ql.matchAll(new RegExp("\\b("+OW+")\\s+"+PW+"\\b","g")))ps.push(ORD[m[1]]);
+ for(const m of ql.matchAll(new RegExp("\\b(?:hour|period)\\s+("+OW+")\\b","g")))ps.push(ORD[m[1]]);
+ for(const m of ql.matchAll(/\b(\d+)\s*(?:st|nd|rd|th)?\s*(?:and|&|,)\s*(?=\d+\s*(?:st|nd|rd|th)?\s*(?:hour|period|hr))/g))ps.push(+m[1]);
+ ps=[...new Set(ps)].sort((a,b)=>a-b);
+ const classy=["teaching","teaches","taking","takes","going","class","period","hour","subject","faculty","teacher","staff","sir","mam","lecture","timetable","schedule","classes","periods","hours"].some(has);
+ const isNow=(has("now")||has("current")||has("currently")||has("ongoing")||ql.includes("right now"))&&classy,isNext=has("next")&&classy;
+ const dayWord=DNM.findIndex((d,i)=>has(d)||has(DSH[i])),rel=has("tomorrow")?1:has("yesterday")?-1:0;
+ const isDay=(dayWord>=0||rel||has("today"))&&["timetable","schedule","classes","periods","hours","subjects","faculty","teachers"].some(has);
+ if(!ps.length&&!isNow&&!isNext&&!isDay)return null;
+ const A={agent:"Timetable Agent",srcs:[]};
+ const mine=(myC&&SC[myC.c])?myC:(loadC(),myC&&SC[myC.c]?myC:null);
+ if(!mine)return{...A,text:"I need to know your class first. 🙂\nOpen the My Timetable tab, choose your course and section, then ask me again (e.g. \"who is my faculty for 2nd hour?\")."};
+ const bad=ps.filter(n=>n<1||n>PER.length);if(bad.length)return{...A,text:`There are only ${PER.length} hours in a day (P1–P${PER.length}, 9:00 AM – 3:10 PM). Please ask about hour 1 to ${PER.length}.`};
+ const now=new Date();let d=new Date(now);
+ const follow=/^\s*(what about|how about|and|then|also|what of)\b/.test(ql)&&dayWord<0&&!rel&&!has("today");
+ if(dayWord>=0){let k=(dayWord-now.getDay()+7)%7;d.setDate(d.getDate()+k)}else d.setDate(d.getDate()+rel);
+ if(follow&&lastPD!==null)d.setDate(now.getDate()+(lastPD-now.getDay()+7)%7);
+ let note="",wd=d.getDay();const asked=dayWord>=0||rel!==0||(follow&&lastPD!==null&&lastPD!==now.getDay());
+ if(wd===0||wd===6){if(isNext&&!asked){note=`Today is ${wd===0?"Sunday":"Saturday"} 🌴, so your next class is on Monday.\n`;wd=1;ps=[1]}else if(asked||isNow)return{...A,text:`There are no classes on ${DNM[wd][0].toUpperCase()+DNM[wd].slice(1)} 🌴. Ask me about a weekday, e.g. "Monday 2nd hour".`};
+  else{note=`Today is ${wd===0?"Sunday":"Saturday"}, so here is Monday's timetable.\n`;wd=1}}
+ const di=wd-1,T=classTT(mine.c,mine.s),dn=DAYS[di],m=now.getHours()*60+now.getMinutes(),isToday=!note&&!asked;
+ lastPD=wd;
+ if((isNow||isNext)&&isToday){
+  const cur=PER.findIndex(p=>m>=mins(p[0])&&m<mins(p[1])),nx=PER.findIndex(p=>mins(p[0])>m);
+  if(isNow&&!isNext){if(cur<0)return{...A,text:m<mins(PER[0][0])?`Classes haven't started yet. Your 1st hour today is ${T.g[di][0].sub} at 9:00 AM.`:nx>=0?`It's break time right now ☕. Your next class is ${T.g[di][nx].sub} at ${PER[nx][0]} (P${nx+1}).`:"Classes are over for today. 🎉"};ps=[cur+1]}
+  else{if(nx<0)return{...A,text:"No more classes today. 🎉"};ps=[nx+1]}}
+ if(!ps.length)ps=PER.map((_,i)=>i+1);
+ const ordn=n=>n+(n==1?"st":n==2?"nd":n==3?"rd":"th");const fl=[];
+ const rows=ps.map(n=>{const c=T.g[di][n-1],sub=c.lab||c.sub,f=c.k==="oth"?null:facFor(mine.c,sub,mine.s),inf=T.info.find(i=>i.sub===sub);
+  let h=`⏰ ${ordn(n)} hour · ${PER[n-1][0]} – ${PER[n-1][1]}\n📘 ${c.sub}${inf?" ("+inf.code+")":""}`;
+  if(f){fl.push(f);h+=ps.length>2?`\n👩‍🏫 ${f.disp}`:`\n👩‍🏫 ${f.disp} — ${f.desg}\n   📞 ${f.mob} · ✉ ${f.email}\n   📍 ${f.cabin}`}
+  else h+=`\n👩‍🏫 No subject faculty — this is a ${c.sub} period.`;return h});
+ if(fl.length)lastFac=[...new Set(fl)].slice(0,3);
+ const head=`${note}📅 ${isToday?"Today ("+dn+")":dn} · Class ${mine.c}-${mine.s}${isNow?" · happening now":isNext?" · next class":""}\n\n`;
+ return{...A,text:head+rows.join("\n\n"),srcs:["Class Timetable "+mine.c+"-"+mine.s,...(fl.length?["Faculty Directory 2026"]:[])]}}
+
+async function answer(q,lang){
+ const fa=periodAgent(q)||facultyAgent(q);
+ if(fa){if(lang!=="English"&&fa.srcs.length){try{const sample=await claude.use("sample");if(sample){const r=await sample(`Translate this college faculty information into ${lang}. Keep names, phone numbers and email addresses exactly as they are. Output only the translation.\n\n${fa.text}`,{cache:false,modelTier:"quick"});if(r&&r.text)return{...fa,text:r.text}}}catch(e){}
+   fa.text+="\n\n(Live "+lang+" translation needs the AI model, which isn't available right now.)"}
+  return fa}
+ const cat=coordinator(q);let hits=agentRetrieve(cat,q);
+ if(!hits.length&&cat)hits=agentRetrieve(null,q);
+ if(!hits.length&&chatHist.length){hits=agentRetrieve(cat,chatHist[chatHist.length-1].q+" "+q)} // keep context
+ const agent=cat?AGENTS[cat]:"General Agent";
+ if(!hits.length||hits[0].s<1.2)return{text:"Sorry, I couldn't find this in the official college documents I have. Please contact the college office at office@sunrise.edu.in or +91 422 000 0000 for confirmed information.",agent,srcs:[]};
+ const ctx=hits.map((h,i)=>`[${i+1}] (${h.d.src}) ${h.d.text}`).join("\n");
+ let text=null;
+ try{const sample=await claude.use("sample");
+  if(sample){const convo=chatHist.slice(-4).map(h=>`User: ${h.q}\nAssistant: ${h.a}`).join("\n");
+   const r=await sample(`You are the ${agent} of Sunrise Institute of Technology's enquiry chatbot. Answer ONLY using the CONTEXT below. If it does not contain the answer, say it is not available and suggest contacting the college office. Never invent facts. Be concise (max 6 lines) and friendly. Reply in ${lang}. The user is ${user.name}, a ${user.role}; greet by first name only on the first message. Do not include source markers.\n\nPREVIOUS CONVERSATION:\n${convo||"(none)"}\n\nCONTEXT:\n${ctx}\n\nQUESTION: ${q}`,{cache:false,modelTier:"quick"});
+   text=r.text}}catch(e){}
+ if(!text){text=hits.slice(0,2).map(h=>h.d.text).join("\n\n")+(lang!=="English"?"\n\n(Live "+lang+" translation needs the AI model, which isn't available right now.)":"")}
+ return{text,agent,srcs:[...new Set(hits.map(h=>h.d.src))]};}
+
+// ---------- UI ----------
+const $=id=>document.getElementById(id);let role="student",user=null,sec="overview";
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+$("tS").onclick=()=>{role="student";$("em").placeholder="yourname26@sunrise.edu.in";$("tS").className="on";$("tF").className=""};
+$("tF").onclick=()=>{role="faculty";$("em").placeholder="facultynamefac@sunrise.edu.in";$("tF").className="on";$("tS").className=""};
+const RE_S=/^[a-z][a-z0-9._-]{1,40}@sunrise\.edu\.in$/,RE_F=/^[a-z][a-z0-9._-]*fac@sunrise\.edu\.in$/;
+// ---- student year from batch digits in the email: name26 -> 1st year (current academic year), name23 -> 4th year ----
+const ROM=["","I","II","III","IV"],ORDY=["","1st","2nd","3rd","4th"];
+const acadYY=()=>{const n=new Date();return(n.getMonth()>=5?n.getFullYear():n.getFullYear()-1)%100};
+const stuYear=em=>{const m=em.split("@")[0].match(/(\d{2})$/);if(!m)return 0;const y=acadYY()-(+m[1])+1;return y>=1&&y<=4?y:-1};
+const semOf=y=>new Date().getMonth()>=5?2*y-1:2*y;
+const nameOf=(em,f)=>{let n=em.split("@")[0];if(f)n=n.replace(/fac$/,"");return n.replace(/[0-9]+$/,"").split(/[._-]+/).filter(Boolean).map(w=>w[0].toUpperCase()+w.slice(1)).join(" ")};
+async function login(){
+ const em=$("em").value.trim().toLowerCase(),pw=$("pw").value,f=role==="faculty";
+ if(f?!RE_F.test(em):(!RE_S.test(em)||RE_F.test(em))){$("err").textContent=f?"Faculty email must be like facultynamefac@sunrise.edu.in (e.g. priyafac@sunrise.edu.in).":"Student email must be like yourname@sunrise.edu.in. Faculty should use the Faculty Login tab.";return}
+ if(em!==ADMIN.email&&!/^\d{6}$/.test(pw)){$("err").textContent="Password must be any 6-digit number, e.g. 123456.";return}
+ if(em===ADMIN.email){
+  if((await sha(em+":"+pw))!==ADMIN.h){$("err").textContent="Invalid email or password.";return}
+  user={role:"faculty",admin:true,name:"Administrator",email:em}
+ }else{const me=f&&FDIR.find(x=>x.email===em);let year;
+  if(!f){year=stuYear(em);const a=acadYY(),b=[a,a-1,a-2,a-3].map(x=>String(x).padStart(2,"0"));
+   if(!year){$("err").textContent=`Student email must end with your 2-digit batch year, e.g. harini${b[0]}@sunrise.edu.in (${b[0]} = 1st year, ${b[1]} = 2nd, ${b[2]} = 3rd, ${b[3]} = 4th year).`;return}
+   if(year<0){$("err").textContent=`That batch is not a current batch. Use ${b[0]} (1st year), ${b[1]} (2nd), ${b[2]} (3rd) or ${b[3]} (4th year).`;return}}
+  user={role,name:me?me.name:(nameOf(em,f)||"Friend"),email:em,...(f?{}:{year})}}
+ try{sessionStorage.setItem("bit_user",JSON.stringify(user))}catch(e){}start();}
+$("go").onclick=login;$("pw").onkeydown=e=>{if(e.key==="Enter")login()};
+$("lo").onclick=()=>{user=null;try{sessionStorage.removeItem("bit_user")}catch(e){}chatHist=[];$("msgs").innerHTML="";$("chat").classList.add("hide");$("app").classList.add("hide");$("login").classList.remove("hide");$("pw").value="";$("err").textContent=""};
+
+// ================= DATA =================
+const fn='<p class="mu fn">ℹ Sample information for this prototype — please verify with official SIT documents.</p>';
+const FAC=[
+["📚","Central Library","60,000+ books, journals and a digital library zone",[["Timings","8 AM – 8 PM (Mon–Sat)"],["Collection","60,000+ books, print & e-journals"],["Seating","500+ readers plus a digital library zone"],["Services","Book bank, reprography, Wi-Fi, online course access"]]],
+["🔬","Laboratories","40 modern laboratories across departments",[["Count","40 laboratories"],["Areas","Programming, AI/ML, Cyber Security, VLSI, Embedded, Robotics, Mechanical & Civil workshops"],["Access","Regular lab hours; project work after hours with permission"],["Support","Lab technicians and a faculty in-charge for every lab"]]],
+["🏠","Hostels","Separate boys' and girls' hostels with mess",[["Rooms","2 & 3-sharing rooms in separate boys' and girls' blocks"],["Mess","Veg and non-veg, four meals a day"],["Amenities","Wi-Fi, laundry, 24×7 water, power backup, CCTV, resident wardens"],["Fee","Rs. 60,000 per year including mess"]]],
+["🚌","Transport","College buses on 35 routes",[["Routes","35 routes covering the city and nearby towns"],["Fee","Rs. 25,000 per year"],["Timings","Morning pick-up and evening drop aligned to college hours"],["Safety","Registered buses, trained drivers and route in-charges"]]],
+["⚽","Sports & Gym","Grounds, indoor stadium and fitness centre",[["Outdoor","Football, cricket, athletics track, volleyball, basketball"],["Indoor","Indoor stadium: badminton, table tennis, chess, carrom"],["Gym","Fitness centre open morning and evening"],["Quota","Sports quota scholarship: up to 25% tuition waiver"]]],
+["☕","Cafeteria","Multi-cuisine canteen on campus",[["Menu","South Indian, North Indian, snacks and beverages"],["Timings","8 AM – 6 PM"],["Hygiene","Regular inspections and filtered drinking water"],["Payment","Cash and UPI accepted"]]]];
+const BR=[
+["💻","Computer Science & Engineering","28 faculty · AI, Cyber Security and Cloud labs",[["Intake","90 students (3 sections of 30)"],["Faculty","28"],["Labs","AI, Cyber Security, Cloud Computing"],["Key subjects","Data Structures, Operating Systems, DBMS, Computer Networks, Machine Learning"],["Careers","Software engineer, data scientist, security analyst"]]],
+["🤖","Artificial Intelligence & Data Science","18 faculty · ML, Deep Learning, Big Data",[["Intake","60 students"],["Faculty","18"],["Labs","Machine Learning, Big Data"],["Key subjects","Machine Learning, Deep Learning, Big Data Analytics, Statistics"],["Careers","ML engineer, data analyst, AI researcher"]]],
+["🌐","Information Technology","16 faculty · Web, Mobile, DevOps",[["Intake","60 students"],["Faculty","16"],["Labs","Web & Mobile, Networking"],["Key subjects","Web Technologies, Software Engineering, Cloud Computing, DevOps"],["Careers","Full-stack developer, cloud engineer, QA"]]],
+["📡","Electronics & Communication","22 faculty · VLSI, Embedded, IoT",[["Intake","60 students"],["Faculty","22"],["Labs","VLSI, Embedded Systems, Communication"],["Key subjects","Digital Electronics, Signals & Systems, VLSI Design, Embedded Systems"],["Careers","VLSI engineer, embedded developer, telecom"]]],
+["⚡","Electrical & Electronics","15 faculty · Power systems and drives",[["Intake","60 students"],["Faculty","15"],["Labs","Power Systems, Electrical Machines, Control"],["Key subjects","Circuit Theory, Electrical Machines, Power Systems, Control Systems"],["Careers","Power sector, automation, EV industry"]]],
+["⚙️","Mechanical Engineering","20 faculty · CAD/CAM and Robotics",[["Intake","60 students"],["Faculty","20"],["Labs","CAD/CAM, Thermal, Robotics, Workshops"],["Key subjects","Thermodynamics, Manufacturing, Fluid Mechanics, Design"],["Careers","Design engineer, manufacturing, automotive"]]],
+["🏗️","Civil Engineering","14 faculty · Structures and Geotechnics",[["Intake","60 students"],["Faculty","14"],["Labs","Surveying, Concrete, Geotechnical"],["Key subjects","Structural Analysis, Surveying, Geotechnics, Construction Management"],["Careers","Site engineer, structural designer, government sector"]]],
+["📈","Management Studies (MBA)","10 faculty · Finance, Marketing, HR",[["Intake","60 students"],["Faculty","10"],["Specialisations","Finance, Marketing, HR, Business Analytics"],["Key subjects","Managerial Economics, Marketing, Financial Management, Operations"],["Careers","Analyst, marketing manager, HR, entrepreneur"]]]];
+const CO=[
+["🎓","B.E. / B.Tech","4 years · 7 engineering branches",[["Duration","4 years (8 semesters)"],["Eligibility","12th with Physics, Mathematics and Chemistry/Computer Science, minimum 60%"],["Admission","TNEA counselling or management quota"],["Fee","Rs. 85,000 (govt. quota) – Rs. 1,60,000 (management) per year"],["Highlights","Internships, capstone project, coding bootcamps"]]],
+["🖥️","M.E. Computer Science","2 years · postgraduate",[["Duration","2 years"],["Eligibility","B.E./B.Tech in CSE, IT or related branch"],["Admission","TANCET / GATE or direct admission"],["Fee","As per the college fee structure"],["Highlights","Research projects, AI and Cyber Security electives"]]],
+["🔌","M.E. VLSI Design","2 years · postgraduate",[["Duration","2 years"],["Eligibility","B.E. in ECE / EEE"],["Admission","TANCET / GATE or direct admission"],["Fee","As per the college fee structure"],["Highlights","Chip design tools, industry-linked projects"]]],
+["💼","MBA","2 years · management",[["Duration","2 years (4 semesters)"],["Eligibility","Any recognised degree"],["Admission","TANCET / CAT"],["Fee","Rs. 70,000 per year"],["Highlights","Live projects, industrial visits, placement training"]]],
+["🔭","Ph.D.","3–5 years · research",[["Duration","3 – 5 years"],["Eligibility","Relevant Master's degree"],["Admission","Entrance test and interview"],["Areas","CSE, ECE, Management"],["Highlights","Research guidance, journals and conference support"]]]];
+const DATA={fac:FAC,br:BR,co:CO};
+FAC.forEach(x=>KB.push({cat:"campus",src:"Campus Guide 2026",text:x[1]+": "+x[2]+". "+x[3].map(r=>r[0]+": "+r[1]).join(". ")}));
+BR.forEach(x=>KB.push({cat:"course",src:"Academic Handbook 2026",text:"Branch "+x[1]+": "+x[2]+". "+x[3].map(r=>r[0]+": "+r[1]).join(". ")}));
+CO.forEach(x=>KB.push({cat:"course",src:"Academic Handbook 2026",text:"Course "+x[1]+": "+x[2]+". "+x[3].map(r=>r[0]+": "+r[1]).join(". ")}));
+const tiles=t=>`<div class="grid">${DATA[t].map((x,i)=>`<div class="card tile" data-t="${t}" data-i="${i}"><h3>${x[0]} ${x[1]}</h3><p>${x[2]}</p><span class="more">View details →</span></div>`).join("")}</div>`;
+function modal(h){$("mb").innerHTML=h;$("modal").classList.remove("hide")}
+function openTile(t,i){const x=DATA[t][i];modal(`<h2>${x[0]} ${x[1]}</h2><p class="mu">${x[2]}</p><dl>${x[3].map(r=>`<dt>${r[0]}</dt><dd>${r[1]}</dd>`).join("")}</dl>`+fn)}
+
+// ---- students, classes (30 per class, alphabetical), faculty timetable ----
+const DEPT={CSE:{n:"Computer Science & Engineering",secs:3,subs:["Data Structures","Operating Systems","DBMS","Computer Networks","Machine Learning"]},AIDS:{n:"AI & Data Science",secs:2,subs:["Machine Learning","Deep Learning","Big Data Analytics","Statistics","Python for Data Science"]},IT:{n:"Information Technology",secs:2,subs:["Web Technologies","Software Engineering","Cloud Computing","Cyber Security","DevOps"]},ECE:{n:"Electronics & Communication",secs:2,subs:["Digital Electronics","Signals & Systems","VLSI Design","Embedded Systems","Communication Theory"]}};
+const FN="Aarav Aditi Ananya Arjun Bhavna Charan Darshan Deepika Divya Eshwar Gautham Harini Ishaan Janani Karthik Kavya Lakshmi Madhan Meena Naveen Nithya Pooja Pranav Priya Rahul Sanjay Shruthi Tarun Varsha Vignesh Yamini".split(" ");
+const LN="Kumar Raj Subramanian Krishnan Murugan Nair Iyer Pillai Devi Selvam Ramesh Venkat Sundar Anand Balaji Chandran Gopal Mohan Natarajan Palani".split(" ");
+function rng(seed){let a=seed>>>0;return()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const hs=x=>{let h=2166136261;for(const c of x){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}return h>>>0};
+const STU=[],CLS={};
+(function(){const r=rng(2024);for(const d in DEPT){const N=DEPT[d].secs*30,seen=new Set(),arr=[];
+ for(let i=0;i<N;i++){let nm;do{nm=FN[Math.floor(r()*FN.length)]+" "+LN[Math.floor(r()*LN.length)]}while(seen.has(nm));seen.add(nm);
+  arr.push({reg:"SIT"+d+(1001+i),name:nm,dept:d,base:Math.round(68+r()*30)})} // reg no. follows admission order
+ arr.sort((a,b)=>a.name.localeCompare(b.name)).forEach((x,i)=>{x.cls=d+"-"+"ABC"[Math.floor(i/30)];x.roll=i%30+1;STU.push(x);(CLS[x.cls]=CLS[x.cls]||[]).push(x)})}})();
+const PER=[["9:00","9:50"],["9:50","10:40"],["10:55","11:45"],["11:45","12:35"],["1:30","2:20"],["2:20","3:10"]],DAYS=["Monday","Tuesday","Wednesday","Thursday","Friday"];
+function fprofile(em){const r=rng(hs(em)),ds=Object.keys(DEPT),me=FDIR.find(f=>f.email===em&&DEPT[f.d]),d=me?me.d:ds[Math.floor(r()*ds.length)],D=DEPT[d];
+ const subs=me?[...me.subs]:[...D.subs].sort(()=>r()-.5).slice(0,2),cls=[];for(let i=0;i<D.secs;i++)cls.push(d+"-"+"ABC"[i]);
+ const tt=DAYS.map(()=>PER.map(()=>r()<.55?{sub:subs[Math.floor(r()*2)],cls:cls[Math.floor(r()*cls.length)]}:null));
+ return{dept:d,subs,cls,tt}}
+let fp=null,aDate="",aSess=0,draft=null,sf="all",sq="";
+let ATT={};try{ATT=JSON.parse(localStorage.getItem("bit_att")||"{}")}catch(e){}
+const saveAtt=()=>{try{localStorage.setItem("bit_att",JSON.stringify(ATT))}catch(e){}};
+const iso=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+function wd(){const d=new Date();while(d.getDay()%6===0)d.setDate(d.getDate()-1);return iso(d)}
+const dayIdx=d=>{const x=new Date(d+"T00:00").getDay();return x>=1&&x<=5?x-1:-1};
+// ---- student class timetable (per course + section) ----
+const SC={CSE:DEPT.CSE,AIDS:DEPT.AIDS,IT:DEPT.IT,ECE:DEPT.ECE,
+ EEE:{n:"Electrical & Electronics",secs:2,subs:["Circuit Theory","Electrical Machines","Power Systems","Control Systems","Power Electronics"]},
+ MECH:{n:"Mechanical Engineering",secs:2,subs:["Thermodynamics","Manufacturing Technology","Fluid Mechanics","Machine Design","Kinematics of Machinery"]},
+ CIVIL:{n:"Civil Engineering",secs:2,subs:["Structural Analysis","Surveying","Geotechnical Engineering","Construction Management","Hydraulics"]},
+ MBA:{n:"Management Studies (MBA)",secs:1,subs:["Managerial Economics","Marketing Management","Financial Management","Organisational Behaviour","Operations Management"]}};
+// ---- Faculty directory (demo data) ----
+const FFN="Ramya Senthil Kavitha Prakash Lavanya Saravanan Revathi Manikandan Sangeetha Vijay Malathi Dinesh Gayathri Arul Sowmya Kannan Bharathi Rajesh Nandhini Suresh Keerthana Murali Sathya Ganesh Abirami Hariharan Jayanthi Vinoth Uma Balamurugan Preethi Sivakumar Deepa Mahesh Anitha Karthikeyan Swathi Elango Radha Ashok Sumathi Gokul Vidhya Thirumalai Indhu Selvaraj Parvathi Muthukumar".split(" ");
+const FLN="Krishnan Subramaniam Raman Natarajan Velusamy Palanisamy Sundaram Govindan Rajendran Shanmugam Periyasamy Arumugam Chinnasamy Ramasamy Kandasamy Duraisamy".split(" ");
+const DESG=["Professor & Head","Professor","Associate Professor","Associate Professor","Assistant Professor","Assistant Professor"];
+const BLK={CSE:"CSE Block",AIDS:"AI&DS Block",IT:"IT Block",ECE:"ECE Block",EEE:"EEE Block",MECH:"Mechanical Block",CIVIL:"Civil Block",MBA:"Management Block"};
+const FDIR=[];(function(){const r=rng(777);let n=0;
+ for(const d in SC){const S=SC[d].subs;DESG.forEach((g,i)=>{const fn=FFN[n++],ln=FLN[Math.floor(r()*FLN.length)],phd=i<4||r()<.3;
+  FDIR.push({id:d+i,first:fn,name:fn+" "+ln,disp:(phd?"Dr. ":"")+fn+" "+ln,d,desg:g,hod:i===0,
+   qual:phd?"Ph.D.":"M.E.",exp:(i<2?18:i<4?11:4)+Math.floor(r()*6),subs:[S[i%5],S[(i+2)%5]],
+   email:fn.toLowerCase()+"fac@sunrise.edu.in",mob:"+91 9"+String(Math.floor(r()*1e4)).padStart(4,"0")+" "+String(Math.floor(r()*1e5)).padStart(5,"0"),
+   ext:"Ext. "+(2000+Object.keys(SC).indexOf(d)*100+i+1),cabin:BLK[d]+", Room "+(Object.keys(SC).indexOf(d)+1)+"0"+(i+1),
+   hrs:["Mon & Wed","Tue & Thu","Wed & Fri","Mon & Thu","Tue & Fri"][Math.floor(r()*5)]+", 3:10 – 4:30 PM"})})}})();
+const facFor=(c,sub,sec)=>{const L=FDIR.filter(f=>f.d===c&&f.subs.includes(sub));return L.length?L["ABC".indexOf(sec)%L.length]:null};
+FDIR.forEach(f=>KB.push({cat:"faculty",src:"Faculty Directory 2026",text:`${f.disp}, ${f.desg}, ${SC[f.d].n}. Subjects: ${f.subs.join(", ")}. Mobile ${f.mob}. Email ${f.email}. ${f.cabin}. Available ${f.hrs}.`}));
+const OTH=["Library","Sports","Mentoring","Placement Training","Placement Training","Seminar"];
+function classTT(c,sec){const yr=user&&user.year&&user.year!==2?"|y"+user.year:"",r=rng(hs("tt|"+c+"|"+sec+yr)),S=SC[c].subs;
+ const info=S.map((x,i)=>({sub:x,code:c.slice(0,2)+"23"+(i+1)+(i%2?"T":""),fac:(facFor(c,x,sec)||{disp:"To be announced"}).disp,fobj:facFor(c,x,sec),k:i}));
+ const labDays=[0,1,2,3,4].sort(()=>r()-.5).slice(0,2),labSub=[S[0],S[1]].sort(()=>r()-.5);
+ const pool=[];S.forEach((x,i)=>{for(let j=0;j<4;j++)pool.push({sub:x,k:i})});OTH.forEach(x=>pool.push({sub:x,k:"oth"}));pool.sort(()=>r()-.5);
+ const g=DAYS.map((d,di)=>PER.map((p,pi)=>{const L=labDays.indexOf(di);if(L>=0&&pi>=4)return{sub:labSub[L]+" Lab",k:"lab",lab:labSub[L]};return pool.pop()}));
+ return{info,g}}
+let myC=null;const cKey=()=>"bit_course_"+(user?user.email:"");
+const loadC=()=>{try{myC=JSON.parse(localStorage.getItem(cKey())||"null")}catch(e){myC=null}};
+const saveC=()=>{try{localStorage.setItem(cKey(),JSON.stringify(myC))}catch(e){}};
+const mins=t=>{let[h,m]=t.split(":").map(Number);if(h<8)h+=12;return h*60+m};
+function slotCell(c,info){if(!c)return'<span class="mu">Free</span>';const f=info.find(i=>i.sub===c.sub||i.sub===c.lab);
+ const cl=c.k==="lab"?"slab":c.k==="oth"?"soth":"s"+c.k;return`<div class="sl ${cl}"><b>${c.sub}</b>${f?`<br><small>${f.code}</small>`:""}</div>`}
+const secOpts=c=>Array.from({length:SC[c].secs},(_,i)=>`<option value="${"ABC"[i]}" ${myC&&myC.c===c&&myC.s==="ABC"[i]?"selected":""}>Section ${"ABC"[i]}</option>`).join("");
+function pickForm(){const c=myC?myC.c:"CSE";return`<div class="card" style="max-width:520px;margin-top:14px"><h3>🎓 Choose your course</h3><p>Select your course and section once. Your timetable will be shown every time you log in.</p>
+ <label>Course / branch</label><select id="scc">${Object.keys(SC).map(k=>`<option value="${k}" ${k===c?"selected":""}>${SC[k].n}${k==="MBA"?"":" (B.E./B.Tech)"}</option>`).join("")}</select>
+ <label>Section</label><select id="scs">${secOpts(c)}</select><button class="btn" data-a="setc">Show my timetable</button></div>`}
+function pSTT(){loadC();if(!myC||!SC[myC.c])return`<h2>My Class Timetable</h2><p class="mu">See the weekly timetable for your own course and section.</p>`+pickForm();
+ const{c,s}=myC,T=classTT(c,s),cls=c+"-"+s,now=new Date(),di=now.getDay()-1,isWd=di>=0&&di<=4,m=now.getHours()*60+now.getMinutes();
+ let card;if(!isWd)card=`<div class="card"><h3>🌴 Weekend</h3><p>No classes today. Monday starts with <b>${T.g[0][0].sub}</b> at 9:00.</p></div>`;
+ else{const cur=PER.findIndex(p=>m>=mins(p[0])&&m<mins(p[1])),nx=PER.findIndex(p=>mins(p[0])>m);
+  card=`<div class="cnt"><div class="card now"><h3>⏱ Now</h3><p>${cur>=0?`<b>${T.g[di][cur].sub}</b><br>P${cur+1} · ${PER[cur][0]} – ${PER[cur][1]}`:m<mins(PER[0][0])?"Classes haven't started yet.":nx>=0?"Break time ☕":"Classes are over for today."}</p></div>
+  <div class="card"><h3>⏭ Next</h3><p>${nx>=0?`<b>${T.g[di][nx].sub}</b><br>P${nx+1} · ${PER[nx][0]} – ${PER[nx][1]}`:"No more classes today."}</p></div></div>`}
+ let h=`<h2>My Class Timetable</h2><div class="bar"><span class="pill">🎓 ${SC[c].n}</span><span class="pill">Class ${cls}</span><span class="pill">${ROM[user.year||2]} Year · Semester ${semOf(user.year||2)}</span><span class="sp"></span><button class="out2" data-a="chc">Change course</button></div>${card}
+ <h3 style="margin-top:20px">📅 Weekly timetable</h3><div class="tw"><table class="tt"><tr><th>Period</th>${DAYS.map((d,i)=>`<th class="${i==di?"td":""}">${d}</th>`).join("")}</tr>`;
+ PER.forEach((p,pi)=>{if(pi==2)h+=`<tr class="brk"><td colspan="6">☕ Break 10:40 – 10:55</td></tr>`;if(pi==4)h+=`<tr class="brk"><td colspan="6">🍽 Lunch 12:35 – 1:30</td></tr>`;
+  h+=`<tr><th>P${pi+1}<br><small>${p[0]}–${p[1]}</small></th>`+DAYS.map((d,dj)=>`<td class="${dj==di?"td":""}">${slotCell(T.g[dj][pi],T.info)}</td>`).join("")+"</tr>"});
+ const cnt=x=>T.g.flat().filter(y=>y.sub===x).length,lc=x=>T.g.flat().filter(y=>y.lab===x).length/2;
+ h+=`</table></div><h3 style="margin-top:20px">📘 Subjects & faculty</h3><div class="tw"><table><tr><th>Code</th><th>Subject</th><th>Faculty</th><th>Periods / week</th></tr>${T.info.map(f=>`<tr><td>${f.code}</td><td><span class="sl s${f.k}" style="display:inline-block;padding:2px 8px">${f.sub}</span></td><td>${f.fac}${f.fobj?`<br><small class="mu">📞 ${f.fobj.mob} · ✉ ${f.fobj.email}</small>`:""}</td><td>${cnt(f.sub)}${lc(f.sub)?` + ${lc(f.sub)} lab (2 periods)`:""}</td></tr>`).join("")}</table></div>
+ <p class="mu fn">Library, Sports, Mentoring, Placement Training and Seminar periods are shown in grey. Today's column is highlighted. Sample timetable for the prototype — please verify with your department.</p>`;return h}
+const sessions=d=>{const i=dayIdx(d);return i<0?[]:fp.tt[i].map((c,p)=>c&&{...c,p}).filter(Boolean)};
+function pct(x){let p=0,t=0;for(const k in ATT){if(k.split("|")[1]!==x.cls)continue;t++;if(ATT[k].rec[x.reg])p++}const bt=40,bp=Math.round(bt*x.base/100);return Math.round((bp+p)/(bt+t)*100)}
+
+// ================= PAGES =================
+const hero=(t,sub)=>`<div class="hero"><img src="${PHOTO}" alt="SIT campus entrance"><div class="ov"><h2>${t}</h2><p>${sub}</p></div></div>`;
+const pOverview=()=>hero(`Welcome, ${esc(user.name)} 👋`,`${user.year?ORDY[user.year]+" Year Student · ":""}Sunrise Institute of Technology`)+
+`<div class="grid">${[["2001","Established"],["7","UG branches"],["92%","Placement rate (2025)"],["24 LPA","Highest package"],["40","Laboratories"],["35","Bus routes"]].map(a=>`<div class="card"><div class="stat">${a[0]}</div><p>${a[1]}</p></div>`).join("")}</div>
+<div class="grid"><div class="card"><h3>🏛 About SIT</h3><p>Sunrise Institute of Technology is a (fictional) engineering institution in Tamil Nadu offering UG, PG and research programmes in engineering, technology and management.</p></div>
+<div class="card"><h3>🎯 Vision</h3><p>To be a centre of excellence in technical education and research, producing globally competent and ethical professionals.</p></div>
+<div class="card"><h3>🚀 Mission</h3><p>Deliver industry-relevant learning, encourage innovation and entrepreneurship, and build strong industry–academia partnerships.</p></div></div>
+<h3 style="margin-top:22px">📅 My timetable</h3><div class="card it"><div>See your class timetable, today's classes and subject teachers.</div><button class="sv" data-a="gostt">Open my timetable</button></div>
+<h3 style="margin-top:22px">📢 Announcements</h3><div class="card"><p>• Semester exam timetable will be displayed on the notice board and portal.</p><p>• Placement training bootcamps begin from the 3rd semester.</p><p>• Scholarship applications must reach the scholarship cell within 30 days of joining.</p><p>• Hackathon and project-expo registrations are open to all branches.</p></div>
+<h3 style="margin-top:22px">✨ Highlights</h3><div>${["Autonomous institution","University affiliated","Industry-linked labs","Training & Placement cell","Sports quota scholarships","Hostel & transport"].map(x=>`<span class="pill">${x}</span>`).join("")}</div>
+<h3 style="margin-top:22px">📞 Contact</h3><div class="card"><p>📍 Tamil Nadu, India (demo address)</p><p>✉ office@sunrise.edu.in · ☎ +91 422 000 0000</p><p class="mu fn">Sample content for the prototype. Ask the chatbot 💬 anything about SIT!</p></div>`;
+
+function pFdash(){const d=wd(),ss=sessions(d),isT=d===iso(new Date()),nst=fp.cls.reduce((a,c)=>a+CLS[c].length,0),wk=fp.tt.flat().filter(Boolean).length,done=ss.filter(x=>ATT[`${d}|${x.cls}|${x.p}`]).length,dn=DAYS[dayIdx(d)];
+ return hero(`Welcome, ${user.admin?"":"Prof. "}${esc(user.name)} 👋`,`${DEPT[fp.dept].n} · Faculty Portal`)+
+ `<div class="grid">`+[[ss.length,isT?"Classes today":"Classes on "+dn],[wk,"Periods per week"],[nst,"Students in "+fp.dept+" classes"],[done+" / "+ss.length,"Attendance marked"]].map(a=>`<div class="card"><div class="stat">${a[0]}</div><p>${a[1]}</p></div>`).join("")+`</div>
+ <h3 style="margin-top:22px">📅 ${isT?"Today's":dn+"'s (last working day)"} schedule</h3>`+(ss.length?ss.map((x,i)=>{const m=ATT[`${d}|${x.cls}|${x.p}`];return`<div class="card it"><div><b>P${x.p+1} · ${PER[x.p][0]} – ${PER[x.p][1]}</b><br>${x.sub} · Class ${x.cls} (30 students)</div><span class="pill ${m?"ok":"low"}">${m?"✓ Marked":"Pending"}</span><button class="sv" data-a="go" data-d="${d}" data-i="${i}">${m?"View / edit":"Take attendance"}</button></div>`}).join(""):`<div class="card">No classes scheduled.</div>`)+
+ `<div class="grid" style="margin-top:18px"><div class="card"><h3>👤 Your profile</h3><p>${esc(user.email)}</p><p>Department: ${DEPT[fp.dept].n}</p><p>Subjects: ${fp.subs.join(", ")}</p><p>Classes: ${fp.cls.join(", ")}</p></div><div class="card"><h3>📢 Faculty notices</h3><p>• Mark attendance for every period on the same day.</p><p>• Students below 75% attendance are flagged in red.</p><p>• Internal assessment marks entry opens after the 6th week.</p></div></div>`}
+
+function pTT(){const t=new Date().getDay()-1;let h=`<h2>My Timetable</h2><p class="mu">${esc(user.name)} · ${DEPT[fp.dept].n} · Subjects: ${fp.subs.join(", ")}</p><div class="tw"><table class="tt"><tr><th>Period</th>${DAYS.map((d,i)=>`<th class="${i==t?"td":""}">${d}</th>`).join("")}</tr>`;
+ PER.forEach((p,pi)=>{if(pi==2)h+=`<tr class="brk"><td colspan="6">☕ Break 10:40 – 10:55</td></tr>`;if(pi==4)h+=`<tr class="brk"><td colspan="6">🍽 Lunch 12:35 – 1:30</td></tr>`;
+  h+=`<tr><th>P${pi+1}<br><small>${p[0]}–${p[1]}</small></th>`+DAYS.map((d,di)=>{const c=fp.tt[di][pi];return`<td class="${di==t?"td":""}">${c?`<div class="sl s${fp.subs.indexOf(c.sub)}"><b>${c.sub}</b><br>${c.cls}</div>`:'<span class="mu">Free</span>'}</td>`}).join("")+"</tr>"});
+ return h+`</table></div><p class="mu fn">Each faculty member has a different timetable (generated per account for this demo). Today's column is highlighted.</p>`}
+
+function pAtt(){const ss=sessions(aDate);let h=`<h2>Mark Attendance</h2><div class="row"><div><label>Date</label><input type="date" id="ad" value="${aDate}" max="${iso(new Date())}"></div><div><label>Class session</label><select id="as">${ss.length?ss.map((x,i)=>`<option value="${i}" ${i==aSess?"selected":""}>P${x.p+1} (${PER[x.p][0]}–${PER[x.p][1]}) · ${x.sub} · ${x.cls}</option>`).join(""):"<option>No classes on this day</option>"}</select></div></div>`;
+ if(!ss.length)return h+`<div class="card" style="margin-top:14px">You have no classes scheduled on this day (weekend or free day). Pick another date.</div>`;
+ const x=ss[Math.min(aSess,ss.length-1)],k=`${aDate}|${x.cls}|${x.p}`,list=CLS[x.cls];
+ if(!draft||draft.k!==k)draft={k,rec:ATT[k]?{...ATT[k].rec}:Object.fromEntries(list.map(s=>[s.reg,true]))};
+ const pc=list.filter(s=>draft.rec[s.reg]).length;
+ return h+`<div class="bar"><b>${x.sub} · Class ${x.cls}</b><span class="pill ok">Present ${pc}</span><span class="pill low">Absent ${list.length-pc}</span>${ATT[k]?'<span class="pill">✓ Saved</span>':""}<span class="sp"></span><button class="out2" data-a="allp">All present</button><button class="out2" data-a="alla">All absent</button><button class="sv" data-a="save">Save attendance</button></div><div class="tw"><table><tr><th>Roll</th><th>Register No.</th><th>Name (A–Z)</th><th>Status</th></tr>`+list.map(s=>`<tr><td>${s.roll}</td><td>${s.reg}</td><td>${esc(s.name)}</td><td><button class="tg ${draft.rec[s.reg]?"p":""}" data-a="t" data-r="${s.reg}" data-v="1">Present</button><button class="tg ${draft.rec[s.reg]?"":"a"}" data-a="t" data-r="${s.reg}" data-v="0">Absent</button></td></tr>`).join("")+`</table></div>`}
+
+function stTable(){const L=(sf==="all"?fp.cls:[sf]).flatMap(c=>CLS[c]).filter(x=>!sq||(x.name+x.reg).toLowerCase().includes(sq));
+ return`<p class="mu">${L.length} students</p><div class="tw"><table><tr><th>Register No.</th><th>Name</th><th>Class</th><th>Attendance</th></tr>${L.map(x=>{const p=pct(x);return`<tr class="clk" data-a="stu" data-r="${x.reg}"><td>${x.reg}</td><td>${esc(x.name)}</td><td>${x.cls} · #${x.roll}</td><td><span class="pill ${p<75?"low":"ok"}">${p}%</span></td></tr>`}).join("")}</table></div>`}
+const pStu=()=>`<h2>Student Details</h2><p class="mu">Register number format: SIT + course code + 4-digit admission number (e.g. SIT${fp.dept}1001). Classes have 30 students in alphabetical order. Click a row for details.</p><div class="row"><select id="sf"><option value="all">All ${fp.dept} classes</option>${fp.cls.map(c=>`<option value="${c}" ${c===sf?"selected":""}>Class ${c}</option>`).join("")}</select><input id="sq" placeholder="Search by name or register number" value="${esc(sq)}"></div><div id="st">${stTable()}</div>`;
+function openStu(reg){const x=STU.find(s=>s.reg===reg),p=pct(x);modal(`<h2>👤 ${esc(x.name)}</h2><p class="mu">${x.reg}</p><dl><dt>Department</dt><dd>${DEPT[x.dept].n}</dd><dt>Class</dt><dd>${x.cls} · roll no. ${x.roll} of 30 (alphabetical)</dd><dt>Admission no.</dt><dd>${reg.slice(-4)}</dd><dt>Year</dt><dd>II Year B.E./B.Tech</dd><dt>College email</dt><dd>${esc(x.name.toLowerCase().replace(" ","."))}@sunrise.edu.in</dd><dt>Attendance</dt><dd><span class="pill ${p<75?"low":"ok"}">${p}%</span> ${p<75?"Shortage (below 75%)":"Eligible"}</dd></dl><p class="mu fn">Sample student record for the prototype.</p>`)}
+
+let fdD="all",fdQ="";
+function fdList(){const L=FDIR.filter(f=>(fdD==="all"||f.d===fdD)&&(!fdQ||(f.name+f.desg+f.subs.join(" ")+f.email+f.d).toLowerCase().includes(fdQ)));
+ if(!L.length)return'<p class="mu">No faculty found.</p>';
+ return`<p class="mu">${L.length} faculty members</p><div class="grid">`+L.map(f=>`<div class="card tile2 clk" data-a="fac" data-r="${f.id}"><h3>${f.hod?"⭐ ":""}${f.disp}</h3><p><b>${f.desg}</b> · ${f.d}</p><p>📘 ${f.subs.join(", ")}</p><p>📞 <a href="tel:${f.mob.replace(/ /g,"")}">${f.mob}</a></p><p>✉ <a href="mailto:${f.email}">${f.email}</a></p></div>`).join("")+"</div>"}
+const pFdir=()=>`<h2>Faculty Directory</h2><p class="mu">Contact details of faculty in every department. ⭐ marks the Head of Department. You can also ask the chatbot 💬, e.g. "phone number of the CSE HOD".</p>
+<div class="row"><select id="fdd"><option value="all">All departments</option>${Object.keys(SC).map(d=>`<option value="${d}" ${d===fdD?"selected":""}>${SC[d].n}</option>`).join("")}</select><input id="fdq" placeholder="Search by name, subject or email" value="${esc(fdQ)}"></div><div id="fdl">${fdList()}</div><p class="mu fn">Demo directory for the prototype — names, mobile numbers and email IDs are made up. Do not call these numbers.</p>`;
+function openFac(id){const f=FDIR.find(x=>x.id===id);modal(`<h2>👩‍🏫 ${f.disp}</h2><p class="mu">${f.desg} · ${SC[f.d].n}</p><dl><dt>Qualification</dt><dd>${f.qual} · ${f.exp} years' experience</dd><dt>Subjects</dt><dd>${f.subs.join(", ")}</dd><dt>Mobile</dt><dd><a href="tel:${f.mob.replace(/ /g,"")}">${f.mob}</a></dd><dt>Intercom</dt><dd>${f.ext}</dd><dt>Email</dt><dd><a href="mailto:${f.email}">${f.email}</a></dd><dt>Cabin</dt><dd>${f.cabin}</dd><dt>Available</dt><dd>${f.hrs}</dd></dl><p class="mu fn">Demo data — not real contact details.</p>`)}
+
+// ================= APP SHELL =================
+const BASE=[["fdir","Faculty Directory"],["branches","Branches"],["courses","Courses"],["admissions","Admissions"],["fees","Fees & Scholarships"],["placements","Placements"],["facilities","Facilities"]];
+function start(){$("login").classList.add("hide");$("app").classList.remove("hide");
+ if(user.role==="student"&&!user.year){const y=stuYear(user.email);if(y>0)user.year=y}
+ $("who").textContent="👤 "+user.name+" · "+(user.admin?"Admin":user.role==="student"?(user.year?ORDY[user.year]+" Year Student":"Student"):"Faculty");
+ const fac=user.role==="faculty";if(fac){fp=fprofile(user.email);aDate=wd();aSess=0;draft=null;sf="all";sq=""}
+ const n=fac?[["fdash","Dashboard"],["tt","My Timetable"],["att","Attendance"],["stu","Students"],...BASE]:[["overview","Overview"],["stt","My Timetable"],...BASE];
+ if(user.admin)n.push(["kb","⚙ Knowledge Base"]);
+ $("nav").innerHTML=n.map(([k,l])=>`<button data-k="${k}">${l}</button>`).join("");
+ $("nav").onclick=e=>{const k=e.target.dataset.k;if(k){sec=k;render()}};sec=n[0][0];render();scrollTo(0,0);
+ $("qs").innerHTML=["Who is my faculty for 2nd hour?","What is my next class?","Who is the HOD of CSE?","What are the tuition fees?"].map(q=>`<button>${q}</button>`).join("");
+ $("qs").onclick=e=>{if(e.target.tagName==="BUTTON"){$("q").value=e.target.textContent;ask()}};
+ if(!$("msgs").children.length)bot(`Hi ${user.name.split(" ")[0]}! I'm the SIT enquiry assistant. Ask me about faculty contacts, courses, admissions, fees, scholarships, placements or campus facilities.`)}
+$("app").addEventListener("click",e=>{
+ const tl=e.target.closest(".tile");if(tl){openTile(tl.dataset.t,+tl.dataset.i);return}
+ if(e.target.id==="modal"||e.target.closest(".x")){$("modal").classList.add("hide");return}
+ const b=e.target.closest("[data-a]");if(!b)return;const a=b.dataset.a,y=scrollY;
+ if(a==="stu"){openStu(b.dataset.r);return}
+ if(a==="fac"){if(e.target.closest("a"))return;openFac(b.dataset.r);return}
+ if(a==="gostt"){sec="stt";render();scrollTo(0,0);return}
+ if(a==="setc"){myC={c:$("scc").value,s:$("scs").value};saveC();render();scrollTo(0,0);return}
+ if(a==="chc"){$("view").innerHTML=`<h2>My Class Timetable</h2>`+pickForm();return}
+ if(a==="t")draft.rec[b.dataset.r]=b.dataset.v==="1";
+ else if(a==="allp"||a==="alla"){for(const k in draft.rec)draft.rec[k]=a==="allp"}
+ else if(a==="save"){ATT[draft.k]={rec:{...draft.rec},by:user.email};saveAtt()}
+ else if(a==="go"){aDate=b.dataset.d;aSess=+b.dataset.i;draft=null;sec="att"}
+ render();scrollTo(0,a==="go"?0:y)});
+$("app").addEventListener("change",e=>{const i=e.target.id;
+ if(i==="ad"){aDate=e.target.value||aDate;aSess=0;draft=null;render()}
+ else if(i==="as"){aSess=+e.target.value;draft=null;render()}
+ else if(i==="fdd"){fdD=e.target.value;$("fdl").innerHTML=fdList()}
+ else if(i==="scc"){$("scs").innerHTML=secOpts(e.target.value)}
+ else if(i==="sf"){sf=e.target.value;$("st").innerHTML=stTable()}});
+$("app").addEventListener("input",e=>{if(e.target.id==="fdq"){fdQ=e.target.value.trim().toLowerCase();$("fdl").innerHTML=fdList()}if(e.target.id==="sq"){sq=e.target.value.trim().toLowerCase();$("st").innerHTML=stTable()}});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")$("modal").classList.add("hide")});
+const cards=a=>`<div class="grid">${a.map(c=>`<div class="card"><h3>${c[0]}</h3>${c.slice(1).map(x=>`<p>${x}</p>`).join("")}</div>`).join("")}</div>`;
+const pg={overview:()=>pOverview(),branches:()=>'<h2>Branches & Departments</h2><p class="mu">Click a branch to see its details.</p>'+tiles('br'),courses:()=>'<h2>Courses</h2><p class="mu">Click a course to see its details.</p>'+tiles('co'),facilities:()=>'<h2>Campus Facilities</h2><p class="mu">Click a facility to see its details.</p>'+tiles('fac'),fdash:()=>pFdash(),tt:()=>pTT(),att:()=>pAtt(),stu:()=>pStu(),stt:()=>pSTT(),fdir:()=>pFdir(),
+admissions:()=>"<h2>Admissions</h2>"+cards([["Eligibility","12th with PCM/CS, minimum 60% aggregate"],["Process","Online registration → document upload → TNEA counselling / management quota"],["Dates","Applications: May – 30 June"],["Application fee","Rs. 500"]]),
+fees:()=>`<h2>Fees & Scholarships</h2><div class="tw"><table><tr><th>Item</th><th>Amount</th></tr><tr><td>Tuition – Govt. quota</td><td>Rs. 85,000 / yr</td></tr><tr><td>Tuition – Management quota</td><td>Rs. 1,60,000 / yr</td></tr><tr><td>MBA tuition</td><td>Rs. 70,000 / yr</td></tr><tr><td>Hostel (with mess)</td><td>Rs. 60,000 / yr</td></tr><tr><td>Transport</td><td>Rs. 25,000 / yr</td></tr></table></div><h3 style="margin-top:20px">Scholarships</h3>${cards([["Merit","50% tuition waiver for 95%+ in 12th"],["First Graduate","Rs. 25,000 / yr"],["Sports quota","Up to 25% waiver"],["Govt. post-matric","BC/MBC/SC/ST, income < Rs. 2.5 lakh"]])}`,
+placements:()=>`<h2>Placements 2025</h2><div class="grid"><div class="card"><div class="stat">92%</div><p>Students placed</p></div><div class="card"><div class="stat">5.8 LPA</div><p>Average package</p></div><div class="card"><div class="stat">140+</div><p>Companies visited</p></div></div><h3 style="margin-top:20px">Top recruiters</h3>${"TCS,Infosys,Zoho,Cognizant,Wipro,Amazon,Accenture,L&T,Bosch".split(",").map(x=>`<span class="pill">${esc(x)}</span>`).join("")}`,
+kb:()=>`<h2>Knowledge Base (Admin)</h2><p class="mu">Add new official information. It is instantly searchable by the chatbot. (Prototype: stored in memory for this session.)</p><label>Category</label><select id="kc"><option value="admission">Admissions</option><option value="course">Courses & Departments</option><option value="fee">Fees & Scholarships</option><option value="faculty">Faculty</option><option value="campus">Placements & Facilities</option></select><label>Document name / reference</label><input id="ks" placeholder="e.g. Circular 12/2026"><label>Content</label><textarea id="kt" placeholder="Paste text from the official document"></textarea><button class="btn" style="max-width:200px" id="ka">Add to knowledge base</button><p id="km" class="mu"></p><p class="mu">Documents in KB: <b id="kn">${KB.length}</b></p>`};
+function render(){[...$("nav").children].forEach(b=>b.classList.toggle("on",b.dataset.k===sec));$("view").innerHTML=pg[sec]();
+ if(sec==="kb")$("ka").onclick=()=>{const t=$("kt").value.trim();if(!t){$("km").textContent="Please enter content.";return}KB.push({cat:$("kc").value,src:$("ks").value.trim()||"Admin upload",text:t});$("kt").value="";$("km").textContent="✓ Added. Chatbot can now answer from it.";$("kn").textContent=KB.length}}
+
+$("fab").onclick=()=>{$("chat").classList.toggle("hide");if(!$("chat").classList.contains("hide"))$("q").focus()};
+$("min").onclick=()=>$("chat").classList.add("hide");
+function bot(t,agent,srcs){const d=document.createElement("div");d.className="m b";d.textContent=t;
+ if(agent){const a=document.createElement("div");a.className="tr";a.textContent="🧭 Coordinator → "+agent;d.appendChild(a)}
+ if(srcs&&srcs.length){const s=document.createElement("div");s.className="src";s.textContent="📄 Sources: "+srcs.join("; ");d.appendChild(s)}
+ $("msgs").appendChild(d);$("msgs").scrollTop=1e9;return d}
+async function ask(){const q=$("q").value.trim();if(!q)return;$("q").value="";
+ const u=document.createElement("div");u.className="m u";u.textContent=q;$("msgs").appendChild(u);
+ const wait=bot("Thinking…");$("send").disabled=true;
+ const r=await answer(q,$("lang").value);wait.remove();bot(r.text,r.agent,r.srcs);
+ chatHist.push({q,a:r.text.slice(0,300)});$("send").disabled=false;$("q").focus()}
+$("send").onclick=ask;
+try{const su=JSON.parse(sessionStorage.getItem("bit_user")||"null");if(su&&su.email){user=su;role=su.role;start()}}catch(e){} // stay logged in on refresh
+$("q").onkeydown=e=>{if(e.key==="Enter")ask()};
+</script></body></html>
